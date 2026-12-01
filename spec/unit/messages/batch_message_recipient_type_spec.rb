@@ -44,4 +44,18 @@ RSpec.describe Mailgun::BatchMessage do
       expect(sizes).to eq([1000, 1])
     end
   end
+
+  it 'does not store a "from" sender as a recipient variable' do
+    response = double('response', to_h!: { 'id' => '<batch@example.com>' })
+    expected = hash_including(
+      'recipient-variables' => JSON.generate('jane@example.com' => { id: 0 })
+    )
+    expect(client).to receive(:send_message).with('example.com', expected).once.and_return(response)
+
+    batch.add_recipient('from', 'sender@example.com')
+    batch.add_recipient(:to, 'jane@example.com')
+
+    expect(batch.recipient_variables).not_to have_key('sender@example.com')
+    expect(batch.finalize).to eq('batch@example.com' => 1)
+  end
 end
