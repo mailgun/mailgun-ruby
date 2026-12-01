@@ -1,5 +1,18 @@
 # Changelog
 
+## [v1.4.7](https://github.com/mailgun/mailgun-ruby/tree/v1.4.7) (2026-12-01)
+
+[Full Changelog](https://github.com/mailgun/mailgun-ruby/compare/v1.4.6...v1.4.7)
+
+**Closed issues:**
+
+- OptInHandler.validate\_hash raises JSON::ParserError for some addresses \(e.g. `aaa~@example.com`\) [\#407](https://github.com/mailgun/mailgun-ruby/issues/407)
+
+**Merged pull requests:**
+
+- fix: opt-in validation for addresses with special characters [\#408](https://github.com/mailgun/mailgun-ruby/pull/408) ([alex-leb](https://github.com/alex-leb))
+- fix: normalize batch message recipient types [\#406](https://github.com/mailgun/mailgun-ruby/pull/406) ([pcbeingused33](https://github.com/pcbeingused33))
+
 ## [v1.4.6](https://github.com/mailgun/mailgun-ruby/tree/v1.4.6) (2026-10-20)
 
 [Full Changelog](https://github.com/mailgun/mailgun-ruby/compare/v1.4.5...v1.4.6)
