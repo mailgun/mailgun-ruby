@@ -2,5 +2,5 @@
 
 # It's the version. Yeay!
 module Mailgun
-  VERSION = '1.4.6'
+  VERSION = '1.4.7'
 end
