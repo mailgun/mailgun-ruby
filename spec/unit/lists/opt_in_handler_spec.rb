@@ -26,3 +26,25 @@ aWJYbHNhWE4wUUdWNFlXMXdiR1V1WTI5dElpd2lj%0AaUk2SW1KdllrQmxlR0Z0Y0d4bExtTnZcbmJTS
     expect(validate_result['mailing_list']).to eq(@mailing_list)
   end
 end
+
+describe 'Opt-in hashes for addresses with special characters' do
+  let(:mailing_list) { 'mylist@example.com' }
+  let(:secret_app_id) { 'mysupersecretpassword' }
+
+  # 'bob~x@example.com' base64-encodes to an inner payload containing '+', which a
+  # second CGI.unescape turned into a space (issue #407).
+  ['bob~x@example.com', 'a+b@example.com', "o'brien@example.com", 'tilde~~~@example.com'].each do |address|
+    it "round-trips #{address}" do
+      hash = Mailgun::OptInHandler.generate_hash(mailing_list, secret_app_id, address)
+      result = Mailgun::OptInHandler.validate_hash(secret_app_id, hash)
+
+      expect(result).to eq('recipient_address' => address, 'mailing_list' => mailing_list)
+    end
+  end
+
+  it 'rejects a hash validated with the wrong secret' do
+    hash = Mailgun::OptInHandler.generate_hash(mailing_list, secret_app_id, 'bob~x@example.com')
+
+    expect(Mailgun::OptInHandler.validate_hash('wrong-secret', hash)).to be(false)
+  end
+end

@@ -40,7 +40,9 @@ module Mailgun
       sha1_digest = OpenSSL::Digest.new('sha1')
       generated_hash = OpenSSL::HMAC.hexdigest(sha1_digest, secret_app_id, outer_payload['p'])
 
-      inner_payload = JSON.parse(base64_decode(CGI.unescape(outer_payload['p'])))
+      # The inner payload is plain base64 (it was never URL-escaped), so it must not be
+      # unescaped again: CGI.unescape would turn any '+' in it into a space.
+      inner_payload = JSON.parse(base64_decode(outer_payload['p']))
 
       hash_provided = outer_payload['h']
 
